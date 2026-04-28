@@ -1,10 +1,9 @@
-import java.util.ArrayList;
-import java.util.Scanner;
+import java.util.*;
 
 public class EvidencijaPolaznika {
 
     public static void main(String[] args) {
-        ArrayList<Polaznik> lista = new ArrayList<>();
+        HashMap<String, Polaznik> mapa = new HashMap<>();
         Scanner sc = new Scanner(System.in);
 
         while (true) {
@@ -14,7 +13,7 @@ public class EvidencijaPolaznika {
             System.out.println("0 - Izlaz");
 
             int izbor = sc.nextInt();
-            sc.nextLine(); // cleanup
+            sc.nextLine();
 
             switch (izbor) {
 
@@ -28,11 +27,24 @@ public class EvidencijaPolaznika {
                     System.out.print("Email: ");
                     String email = sc.nextLine();
 
-                    lista.add(new Polaznik(ime, prezime, email));
+                    if (mapa.containsKey(email)) {
+                        System.out.println("Polaznik s tim emailom već postoji!");
+                    } else {
+                        System.out.print("Ime: ");
+                         ime = sc.nextLine();
+
+                        System.out.print("Prezime: ");
+                        prezime = sc.nextLine();
+
+                        Polaznik novi = new Polaznik(ime, prezime, email);
+                        mapa.put(email, novi);
+
+                        System.out.println("Polaznik uspješno dodan.");
+                    }
                     break;
 
                 case 2:
-                    for (Polaznik p : lista) {
+                    for (Polaznik p : mapa.values()) {
                         System.out.println(p);
                     }
                     break;
@@ -42,7 +54,7 @@ public class EvidencijaPolaznika {
                     String trazeni = sc.nextLine();
 
                     boolean found = false;
-                    for (Polaznik p : lista) {
+                    for (Polaznik p : mapa.values()) {
                         if (p.getEmail().equals(trazeni)) {
                             System.out.println(p);
                             found = true;

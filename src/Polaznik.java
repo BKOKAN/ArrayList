@@ -9,6 +9,10 @@ public class Polaznik {
         this.email = email;
     }
 
+    public String getPrezime() {
+        return prezime;
+    }
+
     public String getEmail() {
         return email;
     }
@@ -16,5 +20,19 @@ public class Polaznik {
     @Override
     public String toString() {
         return ime + " " + prezime + " - " + email;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Polaznik polaznik = (Polaznik) o;
+        return email.equals(polaznik.email);
+    }
+
+    @Override
+    public int hashCode() {
+        return email.hashCode();
     }
 }
