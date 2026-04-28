@@ -1,10 +1,9 @@
-import java.util.ArrayList;
-import java.util.Scanner;
+import java.util.*;
 
 public class EvidencijaPolaznika {
 
     public static void main(String[] args) {
-        ArrayList<Polaznik> lista = new ArrayList<>();
+        HashSet<Polaznik> lista = new HashSet<>();
         Scanner sc = new Scanner(System.in);
 
         while (true) {
@@ -14,7 +13,7 @@ public class EvidencijaPolaznika {
             System.out.println("0 - Izlaz");
 
             int izbor = sc.nextInt();
-            sc.nextLine(); // cleanup
+            sc.nextLine();
 
             switch (izbor) {
 
@@ -28,11 +27,21 @@ public class EvidencijaPolaznika {
                     System.out.print("Email: ");
                     String email = sc.nextLine();
 
-                    lista.add(new Polaznik(ime, prezime, email));
+                    Polaznik novi = new Polaznik(ime, prezime, email);
+
+                    if (lista.add(novi)) {
+                        System.out.println("Polaznik uspješno dodan.");
+                    } else {
+                        System.out.println("Polaznik s tim emailom već postoji!");
+                    }
                     break;
 
                 case 2:
-                    for (Polaznik p : lista) {
+                    TreeSet<Polaznik> sortirana = new TreeSet<>(
+                            Comparator.comparing(Polaznik::getPrezime)
+                    );
+                    sortirana.addAll(lista);
+                    for (Polaznik p : sortirana) {
                         System.out.println(p);
                     }
                     break;
