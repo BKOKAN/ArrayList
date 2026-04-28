@@ -14,7 +14,7 @@ public class EvidencijaPolaznika {
             System.out.println("0 - Izlaz");
 
             int izbor = sc.nextInt();
-            sc.nextLine(); // cleanup
+            sc.nextLine();
 
             switch (izbor) {
 
