@@ -38,7 +38,9 @@ public class EvidencijaPolaznika {
                     break;
 
                 case 2:
-                    for (Polaznik p : mapa.values()) {
+                    List<Polaznik> lista = new ArrayList<>(mapa.values());
+                    Collections.shuffle(lista);
+                    for (Polaznik p : lista) {
                         System.out.println(p);
                     }
                     break;
